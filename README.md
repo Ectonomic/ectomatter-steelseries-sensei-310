@@ -29,6 +29,7 @@ Ectonomic builds its releases with Rust 1.98.1.
 
 - `core.json`, `glyph.svg`, `light.json`, `art/`: the core as Ectomatter installs it, its manifest and the files it carries
 - `module/`: the module's source
+- `checks/`: the core's own tests, which start the module as Ectomatter does, on a fake mouse (`cargo test --release` there, once `core.wasm` is built; like the module, inside Ectomatter's repository)
 - `pictures/`: the picture at the top of this README, made in Ectomatter's repository by `tools/readme-moving.sh`, and not part of the core
 
 Its commands were written from rivalcfg's profile of the mouse and libratbag's SteelSeries driver, used as references; neither is copied.

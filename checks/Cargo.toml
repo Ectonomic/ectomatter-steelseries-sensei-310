@@ -1,0 +1,25 @@
+# What the SteelSeries Sensei 310 core is checked against: the module
+# (../module), started as Ectomatter starts it, on a fake mouse that keeps
+# every report sent to it. These are this core's tests, kept here and not in
+# Ectomatter's, which knows no core by name. Like the module, it is a
+# workspace of its own and builds inside Ectomatter's repository, which links
+# this one at cores/steelseries-sensei-310: it reaches the runtime a core is
+# started by (crates/ectomatter-host) by path. Run with
+# `cargo test --release` here, after tools/build-cores.sh has built
+# ../core.wasm. The one check that opens the real mouse, only where MOUSE_LIVE
+# is set, is left off in every run but its owner's.
+[package]
+name = "steelseries-sensei-310-checks"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+# the runtime that starts the core's module, as the app does
+ectomatter-host = { path = "../../../crates/ectomatter-host" }
+serde_json = "1"
+
+[workspace]
